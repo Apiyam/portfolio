@@ -22,25 +22,25 @@ export function Hero() {
         }`}
       >
         <Image
-          src="/images/bd-1.jpg"
-          alt="Trabajo digital con Apiyam"
+          src="/images/hero-tech.jpg"
+          alt="Estudio de desarrollo de software e IA — Apiyam"
           fill
           priority
-          className="object-cover object-[center_28%]"
+          className="object-cover object-[72%_center]"
           sizes="100vw"
         />
       </div>
 
-      <div className="absolute inset-y-0 left-0 hidden w-[58%] bg-[color:var(--band-ink)]/90 md:block" />
-      <div className="absolute inset-x-0 bottom-0 h-[64%] bg-[color:var(--band-ink)]/90 md:hidden" />
-      <div className="absolute inset-y-0 left-[58%] hidden w-3 bg-[color:var(--warm)] md:block" />
+      <div className="absolute inset-y-0 left-0 hidden w-[52%] bg-[color:var(--band-ink)]/82 md:block" />
+      <div className="absolute inset-x-0 bottom-0 h-[62%] bg-[color:var(--band-ink)]/86 md:hidden" />
+      <div className="absolute inset-y-0 left-[52%] hidden w-2 bg-[color:var(--warm)] md:block" />
       <div
-        className={`absolute -right-8 top-24 h-48 w-48 bg-[color:var(--accent)] transition duration-1000 md:h-64 md:w-64 ${
+        className={`absolute right-0 top-20 h-32 w-32 bg-[color:var(--accent)] transition duration-1000 md:h-40 md:w-40 ${
           ready ? "translate-x-0 opacity-100" : "translate-x-10 opacity-0"
         }`}
       />
       <div
-        className={`absolute bottom-0 right-0 h-24 w-[44%] bg-[color:var(--warm)] transition duration-1000 delay-200 ${
+        className={`absolute bottom-0 right-0 h-16 w-[36%] bg-[color:var(--warm)] transition duration-1000 delay-200 ${
           ready ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
         }`}
       />
@@ -51,13 +51,7 @@ export function Hero() {
           Desarrollo web · IA · Software
         </p>
 
-        <p
-          className={`font-[family-name:var(--font-display)] text-[clamp(3.2rem,12vw,8rem)] leading-[0.88] text-white transition duration-700 ${
-            ready ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
-          }`}
-        >
-          Apiyam
-        </p>
+       
 
         <div
           className={`mt-5 max-w-xl transition duration-700 delay-150 ${

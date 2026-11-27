@@ -10,9 +10,12 @@ export const site = {
   url: "https://apiyam.com",
 };
 
-export const whatsappHref = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
-  "Hola Apiyam, me interesa cotizar un proyecto.",
-)}`;
+export function buildWhatsappHref(message?: string) {
+  const text = message ?? "Hola Apiyam, me interesa cotizar un proyecto.";
+  return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
+}
+
+export const whatsappHref = buildWhatsappHref();
 
 export const nav = [
   { href: "/", label: "Inicio" },

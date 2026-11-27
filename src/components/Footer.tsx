@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
+import { servicesList } from "@/lib/services";
 import { nav, site, whatsappHref } from "@/lib/site";
 
 export function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-black/8 bg-[color:var(--mist)]">
-      <div className="relative mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.4fr_1fr_1fr] md:px-8">
+      <div className="relative mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1.1fr_1fr] md:px-8">
         <div>
           <div className="mb-4 flex items-center gap-3">
             <Image
@@ -48,12 +49,33 @@ export function Footer() {
 
         <div>
           <p className="mb-3 text-xs font-semibold tracking-[0.18em] text-[color:var(--ink-soft)] uppercase">
+            Servicios
+          </p>
+          <ul className="space-y-2">
+            {servicesList.map((service) => (
+              <li key={service.slug}>
+                <Link
+                  href={`/servicios/${service.slug}`}
+                  className="text-sm text-[color:var(--ink-muted)] transition hover:text-[color:var(--accent)]"
+                >
+                  {service.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <p className="mb-3 text-xs font-semibold tracking-[0.18em] text-[color:var(--ink-soft)] uppercase">
             Contáctanos
           </p>
           <ul className="space-y-2 text-sm text-[color:var(--ink-muted)]">
             {site.phones.map((phone) => (
               <li key={phone}>
-                <a href={`tel:${phone.replace(/\D/g, "")}`} className="hover:text-[color:var(--ink)]">
+                <a
+                  href={`tel:${phone.replace(/\D/g, "")}`}
+                  className="hover:text-[color:var(--ink)]"
+                >
                   {phone}
                 </a>
               </li>
@@ -63,7 +85,7 @@ export function Footer() {
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-[#25D366]"
+                className="font-medium text-[color:var(--accent)] hover:underline"
               >
                 WhatsApp {site.whatsappDisplay}
               </a>
